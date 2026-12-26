@@ -4,6 +4,17 @@ Application IPTV complète pour **Android TV** et l'émulateur **LDPlayer**, con
 
 ---
 
+## 📥 Installation (Downloader) & Mise à jour automatique
+
+- **Code Downloader** : `9503072`
+- **Lien court** : `aftv.news/9503072`
+- **URL permanente APK** : `https://github.com/Fred-vdh/IPTV_Hub_android/releases/latest/download/IPTV_Hub_AndroidTV.apk`
+- **URL permanente OTA (`version.json`)** : `https://github.com/Fred-vdh/IPTV_Hub_android/releases/latest/download/version.json`
+
+Voir [`DOWNLOADER.md`](DOWNLOADER.md) pour la procédure de publication d'une nouvelle release et les informations de signature.
+
+---
+
 ## 📺 Fonctionnalités Xtream Codes & TV
 
 - **Authentification Xtream Codes Complète** : Connexion par URL serveur, identifiant et mot de passe avec mémorisation automatique et reprise de session.
