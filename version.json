@@ -1,7 +1,7 @@
 {
-  "versionCode": 3,
-  "versionName": "1.0.2",
+  "versionCode": 4,
+  "versionName": "1.0.3",
   "apkUrl": "https://github.com/Fred-vdh/IPTV_Hub_android/releases/latest/download/IPTV_Hub_AndroidTV.apk",
-  "changelog": "Test de mise à jour automatique OTA",
+  "changelog": "Reprise automatique de l'installation OTA après autorisation des sources inconnues",
   "minSdk": 21
 }

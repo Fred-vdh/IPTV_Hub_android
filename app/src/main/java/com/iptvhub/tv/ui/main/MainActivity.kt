@@ -179,6 +179,7 @@ class MainActivity : BaseActivity() {
 
     override fun onResume() {
         super.onResume()
+        com.iptvhub.tv.data.update.AppUpdateManager.resumePendingInstallIfPermitted(this)
         val prevFocus = currentFocus
         val focusedRecycler = prevFocus?.let { findParentRecyclerView(it) }
         val focusedChild = if (focusedRecycler != null && prevFocus != null) findDirectChildOfRecycler(focusedRecycler, prevFocus) else null

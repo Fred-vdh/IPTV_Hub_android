@@ -48,6 +48,11 @@ class SettingsActivity : BaseActivity() {
         binding.tabGeneral.post { binding.tabGeneral.requestFocus() }
     }
 
+    override fun onResume() {
+        super.onResume()
+        com.iptvhub.tv.data.update.AppUpdateManager.resumePendingInstallIfPermitted(this)
+    }
+
     private fun setupHeader() {
         onBackPressedDispatcher.addCallback(this, object : androidx.activity.OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {

@@ -37,12 +37,33 @@ object AppUpdateManager {
 
     private const val TAG = "AppUpdateManager"
 
+    @Volatile
+    private var pendingInstallApk: File? = null
+
     private val client = OkHttpClient.Builder()
         .connectTimeout(10, TimeUnit.SECONDS)
         .readTimeout(60, TimeUnit.SECONDS)
         .followRedirects(true)
         .followSslRedirects(true)
         .build()
+
+    /**
+     * Si l'utilisateur revient de l'écran système d'autorisation "Sources inconnues",
+     * relance automatiquement l'installation de l'APK déjà téléchargé.
+     */
+    fun resumePendingInstallIfPermitted(activity: Activity) {
+        val apkFile = pendingInstallApk ?: return
+        if (!apkFile.exists()) {
+            pendingInstallApk = null
+            return
+        }
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O ||
+            activity.packageManager.canRequestPackageInstalls()
+        ) {
+            pendingInstallApk = null
+            installApk(activity, apkFile)
+        }
+    }
 
     fun isUpdateUrlConfigured(): Boolean {
         val url = BuildConfig.UPDATE_URL.trim()
@@ -271,9 +292,10 @@ object AppUpdateManager {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
             !activity.packageManager.canRequestPackageInstalls()
         ) {
+            pendingInstallApk = apkFile
             Toast.makeText(
                 activity,
-                "Autorisez l'installation depuis cette source puis relancez la mise à jour",
+                "Autorisez l'installation puis revenez : l'installation reprendra automatiquement",
                 Toast.LENGTH_LONG
             ).show()
             val settingsIntent = Intent(
@@ -283,6 +305,7 @@ object AppUpdateManager {
             activity.startActivity(settingsIntent)
             return
         }
+        pendingInstallApk = null
 
         val uri = FileProvider.getUriForFile(
             activity,
