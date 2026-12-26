@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="128dp"
+    android:layout_height="wrap_content"
+    android:layout_marginEnd="10dp"
+    android:layout_marginTop="4dp"
+    android:layout_marginBottom="4dp"
+    android:background="@drawable/selector_dashboard_poster"
+    android:clickable="true"
+    android:focusable="true"
+    android:orientation="vertical"
+    android:padding="4dp">
+
+    <!-- Affiche Poster (120x180dp = ratio cinéma 2:3 harmonisé avec Films) -->
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="180dp"
+        app:cardBackgroundColor="#131B2E"
+        app:cardCornerRadius="10dp"
+        app:cardElevation="0dp">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <ImageView
+                android:id="@+id/imgPoster"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                tools:src="@drawable/logo" />
+
+            <!-- Badge Qualité pinné en haut au centre (4K, VFF, MULTI...) -->
+            <TextView
+                android:id="@+id/badgeQuality"
+                android:layout_width="wrap_content"
+                android:layout_height="17dp"
+                android:layout_gravity="top|center_horizontal"
+                android:layout_marginTop="6dp"
+                android:background="#F5F5F5"
+                android:gravity="center"
+                android:paddingHorizontal="6dp"
+                android:textColor="#0F172A"
+                android:textSize="9sp"
+                android:textStyle="bold"
+                android:visibility="gone"
+                tools:text="4K"
+                tools:visibility="visible" />
+
+            <!-- Badge NOUVEAU pour les séries favorites avec nouveaux épisodes (en haut à gauche) -->
+            <TextView
+                android:id="@+id/badgeNewEpisodes"
+                android:layout_width="wrap_content"
+                android:layout_height="17dp"
+                android:layout_gravity="top|start"
+                android:layout_marginStart="6dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/bg_badge_new_episodes"
+                android:gravity="center"
+                android:paddingHorizontal="6dp"
+                android:text="@string/txt_new_episodes_badge"
+                android:textColor="@color/white"
+                android:textSize="9sp"
+                android:textStyle="bold"
+                android:visibility="gone"
+                tools:visibility="visible" />
+
+            <!-- Badge Date en bas à gauche sur l'affiche -->
+            <TextView
+                android:id="@+id/badgeDate"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom|start"
+                android:layout_marginStart="6dp"
+                android:layout_marginBottom="8dp"
+                android:background="@drawable/bg_badge_overlay"
+                android:textColor="@color/text_primary"
+                android:textSize="9sp"
+                android:textStyle="bold"
+                android:visibility="gone"
+                tools:text="2024"
+                tools:visibility="visible" />
+
+            <!-- Jauge fine de progression de lecture au bas de l'affiche -->
+            <ProgressBar
+                android:id="@+id/progressPoster"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="4dp"
+                android:layout_gravity="bottom"
+                android:max="100"
+                android:progressDrawable="@drawable/progress_poster_bar"
+                android:visibility="gone"
+                tools:progress="45"
+                tools:visibility="visible" />
+
+        </FrameLayout>
+    </androidx.cardview.widget.CardView>
+
+    <!-- Titre sous l'affiche -->
+    <TextView
+        android:id="@+id/txtPosterTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textColor="@color/white"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        tools:text="Nom du Film ou Série" />
+
+    <!-- Sous-titre sous l'affiche (Pilule épisode ou type) -->
+    <TextView
+        android:id="@+id/txtPosterSubtitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textColor="#64748B"
+        android:textSize="10sp"
+        tools:text="S01:E03 · Xtream · Série" />
+
+</LinearLayout>

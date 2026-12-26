@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Sélectionné ET focus télécommande -->
+    <item android:state_focused="true" android:state_selected="true">
+        <shape android:shape="rectangle">
+            <corners android:radius="10dp" />
+            <solid android:color="#4F46E5" />
+            <stroke android:width="2.5dp" android:color="#38BDF8" />
+        </shape>
+    </item>
+
+    <!-- Focus télécommande simple (contour lumineux sans fond violet) -->
+    <item android:state_focused="true">
+        <shape android:shape="rectangle">
+            <corners android:radius="10dp" />
+            <solid android:color="#242E42" />
+            <stroke android:width="2.5dp" android:color="#38BDF8" />
+        </shape>
+    </item>
+
+    <!-- Sélectionné / Actif -->
+    <item android:state_selected="true">
+        <shape android:shape="rectangle">
+            <corners android:radius="10dp" />
+            <solid android:color="#4F46E5" />
+            <stroke android:width="1.5dp" android:color="#6366F1" />
+        </shape>
+    </item>
+
+    <!-- Normal au repos -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="10dp" />
+            <solid android:color="#1B2232" />
+            <stroke android:width="1.5dp" android:color="#2D3B54" />
+        </shape>
+    </item>
+</selector>

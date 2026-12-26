@@ -1,0 +1,447 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_app"
+    android:orientation="vertical"
+    android:paddingStart="16dp"
+    android:paddingTop="12dp"
+    android:paddingEnd="16dp"
+    android:paddingBottom="12dp">
+
+    <!-- 1. EN-TÊTE SUPÉRIEUR : Titre, Catégorie et Recherche -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:src="@drawable/ic_ref_schedule"
+            app:tint="#60a5fa"
+            android:contentDescription="@string/title_epg_guide" />
+
+        <TextView
+            android:id="@+id/txtEpgHeaderTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:text="@string/title_epg_guide"
+            android:textColor="@color/text_primary"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <!-- Libellé court incitatif -->
+        <TextView
+            android:id="@+id/txtEpgCategoryLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:text="Catégorie :"
+            android:textColor="@color/text_secondary"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <!-- Sélecteur déroulant de catégorie (largeur fixe et vrai look de bouton) -->
+        <Button
+            android:id="@+id/btnEpgCategoryDropdown"
+            android:layout_width="190dp"
+            android:layout_height="34dp"
+            android:layout_marginEnd="12dp"
+            android:background="@drawable/selector_epg_category_btn"
+            app:backgroundTint="@null"
+            android:drawableEnd="@drawable/ic_chevron_down"
+            android:drawablePadding="6dp"
+            android:ellipsize="end"
+            android:gravity="center_vertical|start"
+            android:maxLines="1"
+            android:paddingStart="12dp"
+            android:paddingEnd="10dp"
+            android:singleLine="true"
+            android:text="Favoris"
+            android:textColor="@color/text_primary"
+            android:textSize="12sp"
+            android:textAllCaps="false"
+            android:focusable="true"
+            android:clickable="true" />
+
+        <!-- Recherche de chaîne -->
+        <com.iptvhub.tv.util.TvSearchEditText
+            android:id="@+id/editEpgSearch"
+            android:layout_width="190dp"
+            android:layout_height="32dp"
+            android:background="@drawable/bg_search_input"
+            android:hint="@string/epg_search_channel_hint"
+            android:imeOptions="actionDone"
+            android:inputType="text"
+            android:maxLines="1"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/text_muted"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <!-- 2. BARRE HORIZONTALE DES CATÉGORIES (Pilules défilables - Mode alternatif réversible) -->
+    <HorizontalScrollView
+        android:id="@+id/scrollEpgCategories"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="2dp"
+        android:focusable="false"
+        android:focusableInTouchMode="false"
+        android:descendantFocusability="afterDescendants"
+        android:scrollbars="none"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:id="@+id/containerEpgCategories"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal" />
+    </HorizontalScrollView>
+
+    <!-- 2. BARRE TEMPORELLE DES DATES & BOUTON MAINTENANT -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="8dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <HorizontalScrollView
+            android:id="@+id/scrollDates"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:focusable="false"
+            android:focusableInTouchMode="false"
+            android:descendantFocusability="afterDescendants"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/containerDateButtons"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal" />
+        </HorizontalScrollView>
+
+        <Button
+            android:id="@+id/btnEpgGoToNow"
+            android:layout_width="wrap_content"
+            android:layout_height="32dp"
+            android:layout_marginStart="12dp"
+            android:background="@drawable/selector_epg_now_btn"
+            app:backgroundTint="@null"
+            android:focusable="true"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:text="@string/btn_go_to_now"
+            android:textAllCaps="false"
+            android:textColor="#60a5fa"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- 3. FICHE HERO DU PROGRAMME SÉLECTIONNÉ -->
+    <FrameLayout
+        android:id="@+id/cardEpgHero"
+        android:layout_width="match_parent"
+        android:layout_height="106dp"
+        android:layout_marginBottom="10dp"
+        android:background="@drawable/bg_epg_hero"
+        android:paddingStart="16dp"
+        android:paddingTop="10dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="10dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <!-- Logo Chaîne -->
+            <FrameLayout
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:background="@drawable/bg_search_input"
+                android:padding="4dp">
+
+                <ImageView
+                    android:id="@+id/imgHeroChannelLogo"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="@null" />
+            </FrameLayout>
+
+            <!-- Infos détaillées -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:layout_marginEnd="14dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/txtHeroChannelName"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/epg_select_program"
+                        android:textColor="#a5b4fc"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/txtHeroTimeRange"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:textColor="@color/text_muted"
+                        android:textSize="12sp"
+                        tools:text="17:30 - 18:00  •  Durée : 30 min" />
+
+                    <TextView
+                        android:id="@+id/badgeHeroLive"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:background="@drawable/bg_quality_badge"
+                        android:backgroundTint="#ef4444"
+                        android:paddingStart="6dp"
+                        android:paddingTop="2dp"
+                        android:paddingEnd="6dp"
+                        android:paddingBottom="2dp"
+                        android:text="@string/badge_live_now"
+                        android:textColor="#ffffff"
+                        android:textSize="10sp"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
+
+                    <TextView
+                        android:id="@+id/badgeHeroCategory"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:background="@drawable/bg_search_input"
+                        android:paddingStart="6dp"
+                        android:paddingTop="2dp"
+                        android:paddingEnd="6dp"
+                        android:paddingBottom="2dp"
+                        android:textColor="#cbd5e1"
+                        android:textSize="10sp"
+                        android:visibility="gone" />
+
+                    <TextView
+                        android:id="@+id/badgeHeroRec"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:background="@drawable/bg_badge_rec"
+                        android:paddingStart="6dp"
+                        android:paddingTop="2dp"
+                        android:paddingEnd="6dp"
+                        android:paddingBottom="2dp"
+                        android:text="● REC PROGRAMMÉ"
+                        android:textColor="#ffffff"
+                        android:textSize="10sp"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/txtHeroProgramTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="@string/epg_no_program_selected"
+                    android:textColor="@color/text_primary"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/txtHeroProgramDesc"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:ellipsize="end"
+                    android:lineSpacingExtra="1dp"
+                    android:maxLines="2"
+                    android:text="@string/epg_no_desc_available"
+                    android:textColor="@color/text_muted"
+                    android:textSize="11sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- 4. GRILLE CHRONOLOGIQUE EPG SYNCHRONISÉE -->
+    <LinearLayout
+        android:id="@+id/epgGridContainer"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@drawable/bg_search_input"
+        android:orientation="vertical">
+
+        <!-- Ligne supérieure de la grille : Coin fixe "CHAÎNES" + Axe du temps -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="32dp"
+            android:background="#141a27"
+            android:orientation="horizontal">
+
+            <FrameLayout
+                android:layout_width="180dp"
+                android:layout_height="match_parent"
+                android:background="#141a27"
+                android:paddingStart="12dp"
+                android:paddingEnd="8dp">
+
+                <TextView
+                    android:id="@+id/txtCornerChannels"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:letterSpacing="0.08"
+                    android:text="@string/epg_corner_channels"
+                    android:textColor="#94a3b8"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+            </FrameLayout>
+
+            <View
+                android:layout_width="1dp"
+                android:layout_height="match_parent"
+                android:background="#253046" />
+
+            <!-- Frise temporelle défilante -->
+            <HorizontalScrollView
+                android:id="@+id/scrollTimeHeader"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:focusable="false"
+                android:focusableInTouchMode="false"
+                android:scrollbars="none">
+
+                <FrameLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent">
+
+                    <LinearLayout
+                        android:id="@+id/containerTimeHeader"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal" />
+
+                    <View
+                        android:id="@+id/viewHeaderNowIndicator"
+                        android:layout_width="2dp"
+                        android:layout_height="match_parent"
+                        android:background="#ef4444"
+                        android:visibility="gone" />
+                </FrameLayout>
+            </HorizontalScrollView>
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#253046" />
+
+        <!-- Corps de la grille : Colonne verticale des chaînes + Grille des programmes -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal">
+
+            <!-- Colonne verticale des chaînes -->
+            <ScrollView
+                android:id="@+id/scrollChannelColumn"
+                android:layout_width="180dp"
+                android:layout_height="match_parent"
+                android:background="#161c2a"
+                android:focusable="false"
+                android:focusableInTouchMode="false"
+                android:descendantFocusability="afterDescendants"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/containerChannelsColumn"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </ScrollView>
+
+            <View
+                android:layout_width="1dp"
+                android:layout_height="match_parent"
+                android:background="#253046" />
+
+            <!-- Grille des programmes 2D (Scroll horizontal synchronisé avec l'axe du temps, vertical synchronisé avec les chaînes) -->
+            <HorizontalScrollView
+                android:id="@+id/scrollProgramsHorizontal"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:focusable="false"
+                android:focusableInTouchMode="false"
+                android:descendantFocusability="afterDescendants"
+                android:scrollbars="none">
+
+                <FrameLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent">
+
+                    <ScrollView
+                        android:id="@+id/scrollProgramsVertical"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:focusable="false"
+                        android:focusableInTouchMode="false"
+                        android:descendantFocusability="afterDescendants"
+                        android:scrollbars="none">
+
+                        <LinearLayout
+                            android:id="@+id/containerProgramsGrid"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical" />
+                    </ScrollView>
+
+                    <!-- Ligne rouge verticale (Now Indicator) -->
+                    <View
+                        android:id="@+id/viewNowIndicator"
+                        android:layout_width="2dp"
+                        android:layout_height="match_parent"
+                        android:background="#ef4444"
+                        android:visibility="gone" />
+                </FrameLayout>
+            </HorizontalScrollView>
+        </LinearLayout>
+    </LinearLayout>
+
+</LinearLayout>

@@ -1,0 +1,405 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/playerRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/black"
+    android:focusable="false"
+    android:defaultFocusHighlightEnabled="false">
+
+    <!-- Vue Vidéo Media3 / ExoPlayer -->
+    <androidx.media3.ui.PlayerView
+        android:id="@+id/playerView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:focusable="false"
+        android:defaultFocusHighlightEnabled="false"
+        app:resize_mode="fit"
+        app:surface_type="surface_view"
+        app:shutter_background_color="@android:color/black"
+        app:use_controller="false" />
+
+    <!-- Spinner de Buffering -->
+    <ProgressBar
+        android:id="@+id/playerBuffering"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:indeterminateTint="@color/accent_indigo"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:visibility="visible" />
+
+    <TextView
+        android:id="@+id/txtPlayerError"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_top_search"
+        android:paddingHorizontal="18dp"
+        android:paddingVertical="8dp"
+        android:textColor="@color/status_live"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:text="Flux temporairement indisponible" />
+
+    <!-- ==================== OSD FLOTTANT (STYLE scratch_osd_full_width_live.png) ==================== -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/osdContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <!-- 1. En-tête Flottant en haut à gauche (Pill Badge OSD - Style Windows compact & design) -->
+        <LinearLayout
+            android:id="@+id/osdHeaderPill"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_player_osd_pill"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="12dp"
+            android:paddingTop="5dp"
+            android:paddingEnd="10dp"
+            android:paddingBottom="5dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <TextView
+                android:id="@+id/osdTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/text_header"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                tools:text="TF1 4K HDR" />
+
+            <TextView
+                android:id="@+id/osdSubtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:maxWidth="340dp"
+                android:textColor="#93C5FD"
+                android:textSize="12sp"
+                tools:text="— Journal de 20h — Édition spéciale" />
+
+            <!-- Badge type ("DIRECT", "FILM", "SÉRIE", "REPLAY") -->
+            <TextView
+                android:id="@+id/osdLiveBadge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:background="@drawable/bg_player_badge"
+                android:paddingHorizontal="7dp"
+                android:paddingVertical="2dp"
+                android:text="DIRECT"
+                android:textColor="@android:color/white"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- 2. Barre de contrôle inférieure flottante (style Windows compact : coins 12dp, bordure #3D4F72, fond rgba(28, 36, 52, 0.95)) -->
+        <LinearLayout
+            android:id="@+id/osdBottomBar"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginBottom="12dp"
+            android:background="@drawable/bg_player_osd_bar"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingTop="6dp"
+            android:paddingBottom="6dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <!-- 2.1 Rangée supérieure : Timeline avec temps écoulé, SeekBar pleine largeur et durée totale -->
+            <LinearLayout
+                android:id="@+id/osdTimelineRow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <!-- Temps écoulé (ou heure début EPG en direct) -->
+                <TextView
+                    android:id="@+id/osdTxtTimeElapsed"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:textColor="#CBD5E1"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    tools:text="00:00" />
+
+                <!-- Barre de progression compacte sans marge interne parasite -->
+                <SeekBar
+                    android:id="@+id/playerSeekBar"
+                    android:layout_width="0dp"
+                    android:layout_height="22dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_osd_seekbar_focus"
+                    android:minHeight="0dp"
+                    android:maxHeight="22dp"
+                    android:paddingTop="0dp"
+                    android:paddingBottom="0dp"
+                    android:paddingStart="6dp"
+                    android:paddingEnd="6dp"
+                    android:splitTrack="false"
+                    android:focusable="true"
+                    android:nextFocusDown="@+id/osdBtnPlayPauseContainer"
+                    android:progressTint="@color/accent_indigo"
+                    android:thumbTint="@color/sidebar_border_active" />
+
+                <!-- Durée totale (ou heure fin EPG en direct) -->
+                <TextView
+                    android:id="@+id/osdTxtTimeTotal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:textColor="#CBD5E1"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    tools:text="00:00" />
+            </LinearLayout>
+
+            <!-- 2.2 Rangée inférieure : Boutons de contrôle OSD resserrés -->
+            <LinearLayout
+                android:id="@+id/osdControlsRow"
+                android:layout_width="match_parent"
+                android:layout_height="34dp"
+                android:layout_marginTop="2dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <!-- Précédent (skip_previous) -->
+                <ImageView
+                    android:id="@+id/osdBtnPrev"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:background="@drawable/selector_sidebar_btn"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:nextFocusUp="@+id/playerSeekBar"
+                    android:nextFocusRight="@+id/osdBtnReplay10"
+                    android:padding="6dp"
+                    android:src="@drawable/ic_ref_skip_previous" />
+
+                <!-- Replay -10s -->
+                <ImageView
+                    android:id="@+id/osdBtnReplay10"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/selector_sidebar_btn"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:nextFocusUp="@+id/playerSeekBar"
+                    android:nextFocusLeft="@+id/osdBtnPrev"
+                    android:nextFocusRight="@+id/osdBtnPlayPauseContainer"
+                    android:padding="6dp"
+                    android:src="@drawable/ic_ref_replay_10" />
+
+                <!-- Bouton Play/Pause central violet (#4F46E5) -->
+                <FrameLayout
+                    android:id="@+id/osdBtnPlayPauseContainer"
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/selector_osd_play_btn"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:nextFocusUp="@+id/playerSeekBar"
+                    android:nextFocusLeft="@+id/osdBtnReplay10"
+                    android:nextFocusRight="@+id/osdBtnForward10">
+
+                    <ImageView
+                        android:id="@+id/osdBtnPlayPause"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_ref_pause" />
+                </FrameLayout>
+
+                <!-- Forward +10s -->
+                <ImageView
+                    android:id="@+id/osdBtnForward10"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/selector_sidebar_btn"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:nextFocusUp="@+id/playerSeekBar"
+                    android:nextFocusLeft="@+id/osdBtnPlayPauseContainer"
+                    android:nextFocusRight="@+id/osdBtnNext"
+                    android:padding="6dp"
+                    android:src="@drawable/ic_ref_forward_10" />
+
+                <!-- Suivant (skip_next) -->
+                <ImageView
+                    android:id="@+id/osdBtnNext"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/selector_sidebar_btn"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:nextFocusUp="@+id/playerSeekBar"
+                    android:nextFocusLeft="@+id/osdBtnForward10"
+                    android:nextFocusRight="@+id/osdBtnMute"
+                    android:padding="6dp"
+                    android:src="@drawable/ic_ref_skip_next" />
+
+                <!-- Bouton Muet (Haut-parleur focusable pour télécommande) -->
+                <ImageView
+                    android:id="@+id/osdBtnMute"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_marginStart="10dp"
+                    android:background="@drawable/selector_sidebar_btn"
+                    android:clickable="true"
+                    android:contentDescription="@string/osd_mute"
+                    android:focusable="true"
+                    android:nextFocusUp="@+id/playerSeekBar"
+                    android:nextFocusLeft="@+id/osdBtnNext"
+                    android:nextFocusRight="@+id/osdBtnAutoNext"
+                    android:padding="6dp"
+                    android:src="@drawable/ic_ref_volume_up" />
+
+                <!-- Espaceur flexible central -->
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
+
+                <!-- Boutons de droite (Lecture auto, Ratio d'aspect, Audio, Sous-titres, Plein écran) -->
+                <ImageView
+                    android:id="@+id/osdBtnAutoNext"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/selector_sidebar_btn"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:nextFocusUp="@+id/playerSeekBar"
+                    android:nextFocusLeft="@+id/osdBtnMute"
+                    android:nextFocusRight="@+id/osdBtnAspect"
+                    android:padding="6dp"
+                    android:src="@drawable/ic_ref_autoplay"
+                    android:contentDescription="@string/osd_auto_next"
+                    android:visibility="gone" />
+
+                <ImageView
+                    android:id="@+id/osdBtnAspect"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/selector_sidebar_btn"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:nextFocusUp="@+id/playerSeekBar"
+                    android:nextFocusLeft="@+id/osdBtnAutoNext"
+                    android:nextFocusRight="@+id/osdBtnAudio"
+                    android:padding="6dp"
+                    android:src="@drawable/ic_ref_aspect_ratio" />
+
+                <ImageView
+                    android:id="@+id/osdBtnAudio"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/selector_sidebar_btn"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:nextFocusUp="@+id/playerSeekBar"
+                    android:nextFocusLeft="@+id/osdBtnAspect"
+                    android:nextFocusRight="@+id/osdBtnSubs"
+                    android:padding="6dp"
+                    android:src="@drawable/ic_ref_music_note" />
+
+                <ImageView
+                    android:id="@+id/osdBtnSubs"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/selector_sidebar_btn"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:nextFocusUp="@+id/playerSeekBar"
+                    android:nextFocusLeft="@+id/osdBtnAudio"
+                    android:nextFocusRight="@+id/osdBtnMultiview"
+                    android:padding="6dp"
+                    android:src="@drawable/ic_ref_subtitles" />
+
+                <!-- Bouton Mode Multiview (Direct uniquement) -->
+                <ImageView
+                    android:id="@+id/osdBtnMultiview"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/selector_sidebar_btn"
+                    android:clickable="true"
+                    android:contentDescription="@string/multiview_btn_osd"
+                    android:focusable="true"
+                    android:nextFocusUp="@+id/playerSeekBar"
+                    android:nextFocusLeft="@+id/osdBtnSubs"
+                    android:padding="6dp"
+                    android:src="@drawable/ic_ref_dashboard"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- ==================== OVERLAY ZAPPING LATÉRAL (D-PAD GAUCHE) ==================== -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/overlayChannelsList"
+        android:layout_width="360dp"
+        android:layout_height="match_parent"
+        android:visibility="gone"
+        app:cardBackgroundColor="@color/overlay_black_90"
+        app:cardElevation="16dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:visibility="visible">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/txtOverlayCategory"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/accent_indigo"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                tools:text="France Généraliste" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerOverlayChannels"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginTop="10dp"
+                tools:listitem="@layout/item_channel" />
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

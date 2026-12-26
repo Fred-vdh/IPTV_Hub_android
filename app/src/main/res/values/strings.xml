@@ -1,0 +1,489 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">IPTV Hub</string>
+    <string name="login_title">Connexion Xtream Codes</string>
+    <string name="login_subtitle">Entrez les identifiants de votre fournisseur IPTV pour charger vos chaînes, films et séries.</string>
+    <string name="server_url">URL du Serveur (ex: http://serveur.com:8080)</string>
+    <string name="username">Nom d\'utilisateur</string>
+    <string name="password">Mot de passe</string>
+    <string name="btn_login">Se Connecter</string>
+    <string name="login_remember">Mémoriser ces identifiants</string>
+    <string name="login_error">Échec de connexion au serveur. Vérifiez vos identifiants.</string>
+    <string name="loading">Chargement en cours…</string>
+    <string name="login_optimized_tv">Optimisé pour Android TV &amp; Télécommande</string>
+
+    <!-- Menu Principal TV & Barre d'actions -->
+    <string name="menu_dashboard">Tableau de bord</string>
+    <string name="menu_live">En Direct</string>
+    <string name="menu_live_sub">Chaînes TV &amp; EPG</string>
+    <string name="menu_vod">Films</string>
+    <string name="menu_vod_sub">Cinéma &amp; VOD</string>
+    <string name="menu_series">Séries</string>
+    <string name="menu_series_sub">Saisons &amp; Épisodes</string>
+    <string name="menu_favorites">Favoris</string>
+    <string name="menu_favorites_sub">Vos chaînes préférées</string>
+    <string name="menu_history">Historique</string>
+    <string name="menu_epg">Guide TV</string>
+    <string name="menu_replay">Replay</string>
+    <string name="menu_settings">Paramètres</string>
+    <string name="menu_search">Recherche</string>
+    <string name="menu_sync">Synchroniser</string>
+    <string name="menu_playlists">Listes de lecture</string>
+    <string name="exit_confirm_toast">Appuyez à nouveau pour quitter l\'application</string>
+
+    <!-- Catégories & Recherche -->
+    <string name="all_categories">Toutes les catégories</string>
+    <string name="search_hint">Rechercher une chaîne, un film ou une série…</string>
+    <string name="no_items_found">Aucun contenu trouvé.</string>
+    <string name="epg_no_info">Aucune information de programme</string>
+    <string name="seasons">Saisons</string>
+    <string name="episodes">Épisodes</string>
+    <string name="play_now">Regarder</string>
+    <string name="add_to_favorites">Ajouter aux Favoris</string>
+    <string name="remove_from_favorites">Retirer des Favoris</string>
+
+    <!-- Contrôles Lecteur -->
+    <string name="player_channel">Chaîne</string>
+    <string name="player_live">DIRECT</string>
+    <string name="player_badge_movie">FILM</string>
+    <string name="player_badge_series">SÉRIE</string>
+    <string name="player_badge_replay">REPLAY</string>
+    <string name="player_sub_live">— En direct</string>
+    <string name="player_sub_movie">— Film</string>
+    <string name="player_sub_replay">— Replay</string>
+    <string name="osd_mute">Couper le son</string>
+    <string name="osd_unmute">Rétablir le son</string>
+    <string name="osd_clear_search">Effacer la recherche</string>
+    <string name="player_zapping_hint">▲ ▼ Zapper | ◀ Chaînes | OK Menu</string>
+
+    <!-- Onglets Paramètres (7 volets comme l'application Windows) -->
+    <string name="settings_title">Paramètres</string>
+    <string name="tab_general">Général &amp; Interface</string>
+    <string name="tab_player">Lecteur Vidéo</string>
+    <string name="tab_network">Réseau &amp; Flux</string>
+    <string name="tab_sync">Synchronisation &amp; EPG</string>
+    <string name="tab_storage">Données &amp; Stockage</string>
+    <string name="tab_backup">Sauvegarde &amp; Fichiers</string>
+    <string name="tab_about">À propos</string>
+
+    <!-- Volet Général -->
+    <string name="setting_app_lang">Langue de l\'application :</string>
+    <string name="setting_audio_lang">Langue audio préférée (Films &amp; Séries) :</string>
+    <string name="setting_osd_delay">Délai de masquage des contrôles vidéo :</string>
+    <string name="setting_auto_resume">Reprendre automatiquement la dernière chaîne au lancement</string>
+    <string name="setting_auto_play_next">Enchaîner automatiquement sur l\'épisode suivant (Séries)</string>
+
+    <!-- Volet Lecteur -->
+    <string name="setting_player_engine">Moteur de rendu vidéo :</string>
+    <string name="setting_hw_dec">Accélération matérielle (GPU) :</string>
+    <string name="setting_buffer_size">Taille du tampon vidéo :</string>
+    <string name="setting_aspect_ratio">Format d\'affichage vidéo par défaut :</string>
+
+    <!-- Volet Réseau -->
+    <string name="setting_user_agent">User-Agent HTTP :</string>
+    <string name="setting_network_timeout">Délai d\'expiration réseau (Timeout) :</string>
+    <string name="setting_auto_reconnect">Reconnexion automatique en cas de coupure</string>
+
+    <!-- Volet Synchronisation -->
+    <string name="setting_qr_gateway_title">Passerelle de synchronisation (QR Code)</string>
+    <string name="setting_qr_gateway_desc">Démarre un mini-serveur local sécurisé et affiche un QR Code à scanner avec votre smartphone ou PC. Permet d\'exporter ou d\'importer vos favoris, playlists et reprises sans passer par Internet.</string>
+    <string name="btn_open_qr_gateway">Ouvrir la passerelle QR Code...</string>
+    <!-- Volet Synchronisation & EPG -->
+    <string name="setting_sync_auto_title">Synchronisation automatique périodique</string>
+    <string name="setting_sync_auto_desc">Configurez le délai en jours avant rafraîchissement automatique de chaque contenu. La synchronisation s\'effectue en arrière-plan sans interrompre la lecture.</string>
+    <string name="setting_sync_live">Chaînes en direct (Live TV) :</string>
+    <string name="setting_sync_vod">Films (VOD) :</string>
+    <string name="setting_sync_series">Séries :</string>
+    <string name="setting_sync_epg">Guide des programmes (EPG) :</string>
+    <string name="setting_last_sync_format">Dernière synchro : %1$s</string>
+    <string name="btn_sync_now">Synchroniser tout maintenant</string>
+    <string name="sync_status_idle"></string>
+    <string name="sync_status_running">Synchronisation en arrière-plan en cours…</string>
+    <string name="sync_status_success">Synchronisation terminée avec succès.</string>
+    <string name="sync_status_error">Erreur lors de la synchronisation.</string>
+    <string name="toast_sync_started">Synchronisation en arrière-plan démarrée…</string>
+    <string name="toast_sync_completed">Synchronisation terminée avec succès.</string>
+    <string name="sync_never">Jamais</string>
+    <string name="sync_just_now">À l\'instant</string>
+    <string name="sync_minutes_ago">Il y a %1$d min</string>
+    <string name="sync_hours_ago">Il y a %1$d h</string>
+    <string name="sync_yesterday">Hier</string>
+    <string name="sync_days_ago">Il y a %1$d jours</string>
+    <string name="sync_opt_disabled">Désactivé</string>
+    <string name="sync_opt_1_day">1 jour (Quotidien)</string>
+    <string name="sync_opt_2_days">2 jours</string>
+    <string name="sync_opt_3_days">3 jours</string>
+    <string name="sync_opt_5_days">5 jours</string>
+    <string name="sync_opt_7_days">7 jours (Hebdomadaire)</string>
+    <string name="sync_opt_14_days">14 jours</string>
+    <string name="sync_opt_30_days">30 jours (Mensuel)</string>
+
+    <!-- Volet Stockage -->
+    <string name="setting_storage_title">Gestion du stockage et du cache local</string>
+    <string name="setting_download_location_title">Emplacement des téléchargements</string>
+    <string name="setting_download_location_desc">Dossier de stockage pour les films et séries hors connexion</string>
+    <string name="download_loc_default">Dossier Téléchargements (par défaut)</string>
+    <string name="download_loc_internal">Stockage interne de l\'application</string>
+    <string name="download_loc_extended">Stockage externe / Carte SD</string>
+    <string name="toast_download_loc_updated">Emplacement des téléchargements mis à jour.</string>
+    <string name="setting_download_speed_title">Vitesse maximale de téléchargement</string>
+    <string name="setting_download_speed_desc">Régule le débit pour éviter d\'être bridé par le serveur</string>
+    <string name="download_speed_unlimited">Illimitée (Plein débit)</string>
+    <string name="download_speed_1_5">1.5 Mo/s (Recommandé / Anti-bridage)</string>
+    <string name="download_speed_3_0">3.0 Mo/s (Équilibré)</string>
+    <string name="download_speed_5_0">5.0 Mo/s (Rapide)</string>
+    <string name="download_speed_10_0">10.0 Mo/s</string>
+    <string name="toast_download_speed_updated">Limite de vitesse mise à jour.</string>
+    <string name="setting_pause_downloads_playback_title">Pause des téléchargements pendant la lecture</string>
+    <string name="setting_pause_downloads_playback_desc">Met en pause les enregistrements en cours lors du visionnage (désactivez pour autoriser la lecture et les téléchargements simultanés)</string>
+    <string name="btn_clear_cache">Vider le cache des logos et images</string>
+    <string name="btn_clear_history">Vider l\'historique de lecture</string>
+    <string name="btn_clear_favorites">Réinitialiser les favoris</string>
+    <string name="toast_cache_cleared">Cache des images vidé avec succès.</string>
+    <string name="toast_history_cleared">Historique réinitialisé avec succès.</string>
+    <string name="toast_favorites_cleared">Favoris réinitialisés avec succès.</string>
+
+    <!-- Nouveaux textes : Téléchargements & Hors connexion -->
+    <string name="menu_downloads">Téléchargements</string>
+    <string name="downloads_title">Téléchargements</string>
+    <string name="downloads_subtitle">Vos films et séries enregistrés pour une lecture 100% hors connexion</string>
+    <string name="downloads_section_ongoing">Téléchargements en cours (%1$d)</string>
+    <string name="downloads_section_completed">Téléchargements terminés (%1$d)</string>
+    <string name="downloads_empty_title">Aucun téléchargement enregistré</string>
+    <string name="downloads_empty_desc">Enregistrez vos films et séries depuis leur fiche descriptive pour les regarder à tout moment sans connexion Internet.</string>
+    <string name="btn_download">Enregistrer</string>
+    <string name="btn_downloading">Enregistrement… (%1$d%%)</string>
+    <string name="btn_downloaded">Enregistré (Hors connexion)</string>
+    <string name="btn_delete_download">Supprimer</string>
+    <string name="btn_cancel_download">Annuler</string>
+    <string name="btn_pause_download">Pause</string>
+    <string name="btn_resume_download">Reprendre</string>
+    <string name="dialog_series_download_title">Enregistrer la série</string>
+    <string name="dialog_series_download_desc">Choisissez de télécharger la saison complète ou un épisode en particulier :</string>
+    <string name="dialog_download_season_all">Télécharger toute la Saison %1$d (%2$d épisodes)</string>
+    <string name="dialog_download_choose_episodes">Choisir un épisode précis…</string>
+    <string name="toast_download_started">Enregistrement de « %1$s » démarré</string>
+    <string name="toast_download_already_exists">Ce contenu est déjà enregistré</string>
+    <string name="toast_download_deleted">« %1$s » supprimé de la mémoire</string>
+    <string name="dialog_confirm_delete_download_title">Supprimer le téléchargement</string>
+    <string name="dialog_confirm_delete_download_msg">Voulez-vous supprimer définitivement « %1$s » pour libérer de l\'espace disque ?</string>
+
+    <!-- Volet Sauvegarde -->
+    <string name="setting_backup_title">Gestion des Listes &amp; Sauvegarde locale</string>
+    <string name="btn_manage_playlists">Gérer les listes de lecture...</string>
+    <string name="btn_export_json">Exporter les données (JSON local)</string>
+    <string name="btn_import_json">Importer des données (JSON local)</string>
+    <string name="toast_export_success">Sauvegarde locale exportée avec succès.</string>
+    <string name="toast_import_success">Données importées avec succès.</string>
+
+    <!-- Volet À propos -->
+    <string name="about_app_edition">Version 1.0.0 (Édition Android TV)</string>
+    <string name="about_app_desc">Application IPTV optimisée pour le contrôle à la télécommande et grand écran. Synchronisation sans cloud compatible avec la version Windows.</string>
+    <string name="about_device">Appareil :</string>
+    <string name="about_android_ver">Version Android :</string>
+
+    <!-- Boutons d'action -->
+    <string name="btn_save_settings">Enregistrer les paramètres</string>
+    <string name="toast_settings_saved">Paramètres enregistrés avec succès.</string>
+    <!-- Nouveaux textes : Tableau de bord -->
+    <string name="dashboard_hero_watching">EN COURS DE LECTURE</string>
+    <string name="dashboard_hero_last_channel">DERNIÈRE CHAÎNE REGARDÉE</string>
+    <string name="dashboard_continue_watching">Reprendre la lecture</string>
+    <string name="dashboard_see_all">Voir tout &gt;</string>
+    <string name="dashboard_recent_live">TV en direct récemment regardée</string>
+    <string name="dashboard_new_episodes">Nouveaux épisodes de vos séries favorites</string>
+    <string name="dashboard_favs_vod_series">Films &amp; Séries favoris</string>
+    <string name="dashboard_recently_added">Récemment ajoutés</string>
+    <string name="btn_resume_playback">▶  Reprendre la lecture</string>
+    <string name="btn_view_series_details">▶  Voir la fiche de la série</string>
+    <string name="btn_watch_channel">▶  Regarder la chaîne</string>
+    <string name="txt_press_to_restart_channel">Appuyez pour relancer la chaîne</string>
+    <string name="txt_next_episode_available">Épisode suivant disponible</string>
+    <string name="txt_remaining_watched">Il reste %1$d min · %2$d%% regardé</string>
+    <string name="txt_new_episodes_badge">✨ NOUVEAU</string>
+    <string name="txt_live_badge">• DIRECT</string>
+    <string name="txt_live_tv">Direct TV</string>
+
+    <!-- Nouveaux textes : Recherche -->
+    <string name="search_movies_series_hint">Rechercher un film ou une série...</string>
+    <string name="search_filter_all">Tout</string>
+    <string name="search_filter_movies">Films</string>
+    <string name="search_filter_series">Séries</string>
+    <string name="search_empty_prompt">Tapez un titre pour rechercher parmi les films et séries</string>
+    <string name="search_results_found">%1$d résultat(s) trouvé(s)</string>
+    <string name="search_no_results_for">Aucun résultat trouvé pour « %1$s »</string>
+    <string name="label_movie">Film</string>
+    <string name="label_series">Série</string>
+
+    <!-- Nouveaux textes : Fiches Détails -->
+    <string name="details_cast">Distribution</string>
+    <string name="details_director">Réalisateur</string>
+    <string name="details_play">Lancer la lecture</string>
+    <string name="details_resume_percent">Reprendre (%1$d%%)</string>
+    <string name="details_resume_episode">Reprendre S%1$02d:E%2$02d</string>
+    <string name="details_play_episode">Lancer S%1$02d:E%2$02d</string>
+    <string name="details_trailer">Bande-annonce</string>
+    <string name="details_seasons">Saisons</string>
+    <string name="details_episodes">Épisodes</string>
+    <string name="details_watched_badge">✓ VU</string>
+    <string name="details_season_num">Saison %1$d</string>
+    <string name="details_episode_num">Épisode %1$d</string>
+    <string name="details_artist_search_soon">Recherche par artiste bientôt disponible</string>
+    <string name="details_director_search_soon">Recherche par réalisateur bientôt disponible</string>
+    <string name="details_loading_series">Chargement des saisons et des épisodes…</string>
+    <string name="details_error_loading_series">Impossible de charger les épisodes.</string>
+    <string name="details_retry">Réessayer</string>
+
+    <!-- Nouveaux textes : Favoris -->
+    <string name="fav_title">Favoris</string>
+    <string name="fav_hint_long_press">💡 Appui long sur OK pour retirer un favori</string>
+    <string name="fav_movies">Films</string>
+    <string name="fav_series">Séries</string>
+    <string name="fav_live">TV en direct</string>
+    <string name="fav_this_playlist">Cette liste</string>
+    <string name="fav_all_playlists">Toutes les listes</string>
+    <string name="fav_empty_title">Aucun favori enregistré dans cette section.</string>
+    <string name="fav_empty_desc">Appuyez longuement sur OK sur une affiche ou un direct pour l\'ajouter.</string>
+    <string name="fav_dialog_remove_title">Retirer des favoris</string>
+    <string name="fav_dialog_remove_message">Retirer \"%1$s\" des favoris ?</string>
+    <string name="fav_toast_removed">\"%1$s\" retiré des favoris</string>
+    <string name="btn_remove">Retirer</string>
+    <string name="btn_cancel">Annuler</string>
+
+    <!-- Nouveaux textes : Catégories & Listes -->
+    <string name="categories_header">Catégories</string>
+    <string name="genres_categories">Genres &amp; Catégories</string>
+    <string name="genres_series">Genres &amp; Séries</string>
+    <string name="all_channels">Toutes les chaînes</string>
+    <string name="all_movies">Tous les films</string>
+    <string name="all_series">Toutes les séries</string>
+    <string name="channels_count">Chaînes (%1$d)</string>
+    <string name="movies_count">Films (%1$d)</string>
+    <string name="series_count">Séries (%1$d)</string>
+    <string name="live_tv_count">TV en direct (%1$d)</string>
+    <string name="no_movies_available">Aucun film disponible.</string>
+    <string name="no_series_available">Aucune série disponible.</string>
+    <string name="no_channels_found">Aucune chaîne trouvée.</string>
+    <string name="no_history_found">Aucun historique de visionnage.</string>
+
+    <!-- Nouveaux textes : Profils & Playlists -->
+    <string name="profiles_title">Gestion des Playlists &amp; Comptes</string>
+    <string name="btn_add_playlist">➕ Ajouter une Playlist</string>
+    <string name="profiles_subtitle">Sélectionnez une liste de lecture pour la charger, ou ajoutez un nouveau compte.</string>
+    <string name="profiles_empty">Aucune playlist enregistrée.\nCliquez sur \'Ajouter une Playlist\' pour commencer.</string>
+    <string name="dialog_delete_playlist_title">Supprimer la Playlist</string>
+    <string name="dialog_delete_playlist_message">Voulez-vous vraiment supprimer \'%1$s\' ?</string>
+    <string name="btn_delete">Supprimer</string>
+    <string name="btn_activate_playlist">Activer</string>
+    <string name="badge_active_profile">ACTIVE</string>
+
+    <!-- Nouveaux textes : Passerelle QR Code -->
+    <string name="qr_sync_title">Passerelle de synchronisation</string>
+    <string name="qr_sync_desc">Scannez ce QR Code avec l\'appareil photo de votre smartphone ou tablette connectée au même réseau WiFi pour sauvegarder ou synchroniser vos données sans fil.</string>
+    <string name="qr_sync_waiting">En attente de connexion...</string>
+    <string name="qr_sync_connected">Appareil connecté (%1$s)</string>
+    <string name="qr_sync_in_progress">Synchronisation en cours... Veuillez patienter</string>
+    <string name="qr_sync_success_details">✅ Synchronisation réussie (%1$d liste(s), %2$d favori(s), %3$d filtre(s))</string>
+    <string name="qr_sync_success_toast">Données synchronisées avec succès !</string>
+    <string name="qr_sync_error_network">Erreur de démarrage réseau</string>
+    <string name="qr_sync_error_qrcode">Erreur lors de la création du QR Code</string>
+    <string name="titlebar_list_prefix">Liste :</string>
+    <string name="titlebar_search_hint">Rechercher sur le tableau de bord...</string>
+    <string name="profile_user_label">Utilisateur : %1$s</string>
+    <string name="no_favorites_in_section">Aucun favori dans la section %1$s.</string>
+    <string name="btn_close">Fermer</string>
+    <string name="no_channels_in_category">Aucune chaîne dans cette catégorie.</string>
+
+    <!-- Guide TV (EPG) -->
+    <string name="title_epg_guide">Guide des programmes (EPG)</string>
+    <string name="epg_corner_channels">CHAÎNES</string>
+    <string name="btn_go_to_now">Aller à maintenant</string>
+    <string name="epg_select_program">Sélectionnez une émission</string>
+    <string name="epg_no_program_selected">Aucun programme sélectionné</string>
+    <string name="epg_no_desc_available">Aucun synopsis détaillé n\'est fourni pour cette émission.</string>
+    <string name="epg_guide_unavailable">Guide indisponible</string>
+    <string name="epg_no_info_found">Aucune information de programme EPG trouvée pour %1$s.</string>
+    <string name="epg_search_channel_hint">Rechercher une chaîne...</string>
+    <string name="epg_all_channels">Toutes les chaînes</string>
+    <string name="epg_day_today">Aujourd\'hui</string>
+    <string name="epg_day_yesterday">Hier</string>
+    <string name="epg_day_tomorrow">Demain</string>
+    <string name="epg_duration_format">Durée : %1$s</string>
+    <string name="badge_live_now">EN DIRECT</string>
+    <string name="epg_loading">Chargement du guide TV...</string>
+    <string name="epg_no_data">Aucun programme disponible</string>
+
+    <!-- Section TV Replay (Rattrapage / Timeshift) -->
+    <string name="replay_title">TV Replay (Rattrapage)</string>
+    <string name="replay_subtitle">Revoyez vos émissions préférées des 7 derniers jours sur les chaînes compatibles.</string>
+    <string name="replay_search_hint">Rechercher une chaîne...</string>
+    <string name="replay_channel_count_single">%d chaîne compatible</string>
+    <string name="replay_channel_count_plural">%d chaînes compatibles</string>
+    <string name="replay_select_channel_prompt">Sélectionnez une chaîne pour voir les programmes</string>
+    <string name="replay_channel_programs_title">Programmes : %1$s</string>
+    <string name="replay_program_count_single">%d programme</string>
+    <string name="replay_program_count_plural">%d programmes</string>
+    <string name="replay_loading_guide">Chargement du guide...</string>
+    <string name="replay_only_xtream">Replay disponible uniquement sur les flux Xtream.</string>
+    <string name="replay_error_loading">Impossible de charger les programmes d\'archive.</string>
+    <string name="replay_no_channels">Aucune chaîne avec Replay disponible.</string>
+    <string name="replay_no_programs_channel">Aucun programme répertorié pour cette chaîne.</string>
+    <string name="replay_no_programs_for_date">Aucun programme trouvé pour le %1$s.</string>
+    <string name="replay_btn_rewatch">Revoir</string>
+    <string name="replay_badge_upcoming">À venir</string>
+
+    <!-- Section Détails enrichie : Bande-annonce et Films similaires -->
+    <string name="details_play_trailer">Lire la bande-annonce</string>
+    <string name="details_trailer_badge">YOUTUBE</string>
+    <string name="details_trailer_hint">Bande-annonce officielle • Regarder en plein écran</string>
+    <string name="details_play_from_start">Du début</string>
+    <string name="details_similar_movies">Titres similaires</string>
+    <string name="details_similar_in_category">Dans la même catégorie : %1$s</string>
+
+    <!-- Gestion des Playlists & Listes personnalisées -->
+    <string name="tab_playlists_providers">Abonnements &amp; Fournisseurs</string>
+    <string name="tab_custom_channel_lists">Listes personnalisées</string>
+    <string name="btn_reload_playlist">Recharger</string>
+    <string name="btn_edit_playlist">Modifier</string>
+    <string name="btn_new_custom_list">➕ Nouvelle liste</string>
+    <string name="btn_manage_channels">Gérer les chaînes</string>
+    <string name="btn_rename">Renommer</string>
+    <string name="custom_list_provider_badge">Fournisseur : %1$s</string>
+    <string name="custom_list_channel_count">%1$d chaîne(s) sélectionnée(s)</string>
+    <string name="custom_list_category_hint">Accessible directement dans les catégories du direct</string>
+    <string name="custom_list_manage_title">%1$s — Gérer les chaînes</string>
+    <string name="custom_list_channels_count_info">%1$d chaîne(s) sélectionnée(s) • Appuyez sur OK pour ajouter/retirer</string>
+    <string name="search_channel_hint">Rechercher une chaîne...</string>
+    <string name="badge_channel_included">INCLUSE</string>
+    <string name="badge_custom_list">PERSO</string>
+    <string name="stream_count_live">chaînes TV</string>
+    <string name="stream_count_movies">films</string>
+    <string name="stream_count_series">séries</string>
+    <string name="playlist_source_label">Source : %1$s</string>
+    <string name="account_status_active">Actif</string>
+    <string name="account_status_expired">Expiré</string>
+    <string name="account_expiration_label">Expiration : %1$s</string>
+    <string name="account_expiration_unlimited">Illimitée</string>
+    <string name="account_expiration_today">Aujourd\'hui</string>
+    <string name="account_expiration_expired_date">Expiré (%1$s)</string>
+    <string name="account_screens_label">Écrans : %1$s / %2$s</string>
+    <string name="account_screens_authorized_label">Écrans : %1$s</string>
+    <string name="account_simultaneous_cons_label">Connexions simultanées : %1$s</string>
+    <string name="account_simultaneous_cons_active_label">Connexions simultanées : %1$s (%2$s active)</string>
+    <string name="account_simultaneous_cons_active_plural_label">Connexions simultanées : %1$s (%2$s actives)</string>
+    <string name="dialog_new_custom_list_title">Nouvelle liste personnalisée</string>
+    <string name="dialog_edit_custom_list_title">Modifier la liste personnalisée</string>
+    <string name="dialog_custom_list_desc">Donnez un nom à votre liste et associez-la à un fournisseur d\'abonnement.</string>
+    <string name="dialog_field_list_name">Nom de la liste personnalisée</string>
+    <string name="dialog_field_provider">Fournisseur associé (Abonnement) :</string>
+    <string name="btn_create_custom_list">Créer la liste</string>
+    <string name="dialog_custom_list_name_hint">Nom de la liste (ex: Salon HD, Van SD)</string>
+    <string name="dialog_select_provider">Fournisseur associé :</string>
+    <string name="dialog_rename_custom_list_title">Renommer la liste personnalisée</string>
+    <string name="dialog_delete_custom_list_title">Supprimer la liste</string>
+    <string name="dialog_delete_custom_list_message">Êtes-vous sûr de vouloir supprimer la liste « %1$s » ? Vos chaînes ne seront pas supprimées de votre abonnement.</string>
+    <string name="toast_syncing_playlist">Synchronisation de « %1$s » en cours...</string>
+    <string name="toast_sync_success">Synchronisation réussie !</string>
+    <string name="toast_sync_error">Erreur lors de la synchronisation : %1$s</string>
+    <string name="no_custom_lists_yet">Aucune liste personnalisée créée.\nCliquez sur « + Nouvelle liste » pour créer une sélection (ex: Salon HD, Van SD).</string>
+    <string name="btn_filter_categories">Filtrer</string>
+    <string name="filter_categories_title">Filtrer les flux du compte</string>
+    <string name="filter_categories_desc">Activez ou masquez des catégories et des chaînes pour adapter vos listes.</string>
+    <string name="filter_type_live">Direct TV</string>
+    <string name="filter_type_vod">Films</string>
+    <string name="filter_type_series">Séries</string>
+    <string name="filter_categories_count">%1$d active(s) sur %2$d</string>
+    <string name="filter_channels_count">%1$d active(s) sur %2$d</string>
+    <string name="btn_select_all">Tout afficher</string>
+    <string name="btn_deselect_all">Tout masquer</string>
+    <string name="badge_hidden">MASQUÉE</string>
+    <string name="badge_active">ACTIVE</string>
+    <string name="search_categories_hint">Rechercher une catégorie...</string>
+    <string name="toast_filters_saved">Filtres enregistrés</string>
+
+    <!-- Filmographie & Artistes -->
+    <string name="artist_filmography_title">Filmographie</string>
+    <string name="artist_filmography_of">Filmographie — %1$s</string>
+    <string name="artist_role_actor">Acteur</string>
+    <string name="artist_role_director">Réalisateur / Créateur</string>
+    <string name="artist_dialog_select_cast">Distribution</string>
+    <string name="artist_dialog_select_director">Réalisateurs &amp; Créateurs</string>
+    <string name="artist_dialog_subtitle">Sélectionnez un artiste pour voir sa filmographie</string>
+    <string name="artist_summary_counts">%1$d film(s) • %2$d série(s) dans votre catalogue</string>
+    <string name="artist_count_movies">%1$d film(s)</string>
+    <string name="artist_count_series">%1$d série(s)</string>
+    <string name="artist_count_directed">%1$d réalisation(s) / création(s)</string>
+    <string name="artist_summary_suffix">%1$s dans votre catalogue</string>
+    <string name="artist_section_movies">Films (%1$d)</string>
+    <string name="artist_section_series">Séries (%1$d)</string>
+    <string name="artist_section_directed">Réalisations &amp; Créations (%1$d)</string>
+    <string name="artist_loading">Recherche de la filmographie dans votre catalogue…</string>
+    <string name="artist_no_content_found">Aucun film ni série disponible dans votre abonnement pour cet artiste.</string>
+    <string name="artist_no_info">Aucune information trouvée pour « %1$s ».</string>
+    <string name="artist_movie_badge">Film</string>
+    <string name="artist_series_badge">Série</string>
+
+    <!-- Contrôles du Lecteur OSD -->
+    <string name="osd_auto_next">Lecture automatique de l\'épisode suivant</string>
+    <string name="toast_auto_next_enabled">Lecture automatique de l\'épisode suivant : Activée</string>
+    <string name="toast_auto_next_disabled">Lecture automatique de l\'épisode suivant : Désactivée</string>
+    <string name="toast_auto_playing_next">Lecture automatique : %1$s</string>
+    <string name="osd_aspect_ratio">Format d\'image</string>
+    <string name="osd_aspect_ratio_subtitle">Choisissez le mode d\'affichage de la vidéo</string>
+    <string name="ratio_fit">Adapter à l\'écran (Auto)</string>
+    <string name="ratio_fit_desc">Conserve les proportions originales de la vidéo</string>
+    <string name="ratio_fill">Plein écran étiré</string>
+    <string name="ratio_fill_desc">Remplit tout l\'écran sans barres noires</string>
+    <string name="ratio_zoom">Zoom / Remplir</string>
+    <string name="ratio_zoom_desc">Remplit l\'écran en conservant le ratio (bords rognés)</string>
+    <string name="ratio_fixed_width">Ajuster à la largeur</string>
+    <string name="ratio_fixed_width_desc">Aligné sur les bords gauche et droit</string>
+    <string name="ratio_fixed_height">Ajuster à la hauteur</string>
+    <string name="ratio_fixed_height_desc">Aligné sur les bords haut et bas</string>
+    <string name="osd_audio_tracks">Pistes audio</string>
+    <string name="osd_audio_tracks_subtitle">Sélectionnez la piste audio ou la langue</string>
+    <string name="audio_track_default">Piste par défaut</string>
+    <string name="audio_track_item">Piste %1$d</string>
+    <string name="no_audio_tracks">Aucune piste audio alternative détectée</string>
+    <string name="osd_subtitles">Sous-titres</string>
+    <string name="osd_subtitles_subtitle">Sélectionnez une piste de sous-titres</string>
+    <string name="subtitles_disable">Désactiver les sous-titres</string>
+    <string name="subtitles_track_item">Sous-titre %1$d</string>
+    <string name="subtitles_track_forced">Forcé</string>
+    <string name="no_subtitle_tracks">Aucun sous-titre disponible</string>
+
+    <!-- Mode Multiview -->
+    <string name="multiview_title">Mode Multiview</string>
+    <string name="multiview_btn_1x2">2 Écrans (1x2)</string>
+    <string name="multiview_btn_1p2">3 Écrans (1+2)</string>
+    <string name="multiview_btn_2x2">4 Écrans (2x2)</string>
+    <string name="multiview_add_channel">Ajouter une chaîne</string>
+    <string name="multiview_change_channel">Changer la chaîne</string>
+    <string name="multiview_close_slot">Fermer cet écran</string>
+    <string name="multiview_exit">Quitter Multiview</string>
+    <string name="multiview_select_channel_title">Choisir une chaîne (Multiview)</string>
+    <string name="multiview_audio_active">Audio actif</string>
+    <string name="multiview_audio_muted">Son coupé</string>
+    <string name="multiview_open_fullscreen">Plein écran</string>
+    <string name="multiview_slot_empty">Écran vide</string>
+    <string name="multiview_btn_osd">Multiview</string>
+
+    <!-- Paramètres d\'enregistrement TV -->
+    <string name="setting_record_title">Enregistrement TV (Magnétoscope)</string>
+    <string name="setting_record_start_margin_title">Marge avant le début</string>
+    <string name="setting_record_start_margin_desc">Démarrer l\'enregistrement avant l\'heure officielle</string>
+    <string name="setting_record_end_margin_title">Marge après la fin</string>
+    <string name="setting_record_end_margin_desc">Prolonger l\'enregistrement pour ne pas couper la fin</string>
+    <string name="margin_0_min">0 min (heure exacte)</string>
+    <string name="margin_1_min">1 minute</string>
+    <string name="margin_2_min">2 minutes</string>
+    <string name="margin_5_min">5 minutes</string>
+    <string name="margin_10_min">10 minutes</string>
+    <string name="margin_15_min">15 minutes</string>
+
+    <!-- Conflit de flux TV pour enregistrement -->
+    <string name="dialog_recording_conflict_title">Conflit de flux TV</string>
+    <string name="dialog_recording_conflict_message">Un enregistrement est en cours sur « %1$s » et votre abonnement n\'autorise pas de flux simultané supplémentaire.\n\nQue souhaitez-vous faire ?</string>
+    <string name="dialog_recording_conflict_stop_btn">Arrêter l\'enregistrement et regarder</string>
+    <string name="dialog_recording_conflict_keep_btn">Conserver l\'enregistrement</string>
+</resources>

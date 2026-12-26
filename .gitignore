@@ -1,0 +1,21 @@
+# Gradle / Build outputs
+.gradle/
+build/
+app/build/
+*.apk
+*.aab
+
+# Local environment / IDE
+local.properties
+.idea/
+*.iml
+.DS_Store
+
+# Signing secrets (NEVER commit to a public repo!)
+keystore.properties
+*.jks
+*.keystore
+
+# Logs / temporary files
+*.log
+hs_err_pid*

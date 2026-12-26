@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Fond sombre élégant de la carte -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#131B2E" />
+        </shape>
+    </item>
+    <!-- Logo de l'application centré avec taille maîtrisée pour éviter tout rognage -->
+    <item
+        android:gravity="center"
+        android:width="54dp"
+        android:height="54dp"
+        android:drawable="@drawable/logo" />
+</layer-list>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Dégradé horizontal : opaque #0B0F19 à gauche pour lisibilité du poster et des textes -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="0"
+                android:startColor="#F50B0F19"
+                android:centerColor="#B80B0F19"
+                android:centerX="0.55"
+                android:endColor="#200B0F19"
+                android:type="linear" />
+        </shape>
+    </item>
+    <!-- Dégradé vertical : fondu vers le bas vers la couleur de fond de l'application -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:startColor="#600B0F19"
+                android:centerColor="#00000000"
+                android:centerY="0.3"
+                android:endColor="#FF0B0F19"
+                android:type="linear" />
+        </shape>
+    </item>
+</layer-list>

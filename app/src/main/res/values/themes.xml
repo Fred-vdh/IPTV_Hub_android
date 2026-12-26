@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Thème principal TV -->
+    <style name="Theme.IPTVHubTV" parent="Theme.MaterialComponents.NoActionBar">
+        <item name="android:windowBackground">@color/bg_app</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="colorPrimary">@color/accent_blue</item>
+        <item name="colorSecondary">@color/accent_cyan</item>
+        <item name="android:navigationBarColor">@color/bg_app</item>
+        <item name="android:statusBarColor">@color/bg_app</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+        <item name="android:defaultFocusHighlightEnabled">false</item>
+        <item name="materialButtonStyle">@style/Widget.IPTVHub.Button</item>
+        <item name="alertDialogTheme">@style/Theme.IPTVHubTV.AlertDialog</item>
+    </style>
+
+    <!-- Thème AlertDialog TV : garantit un contour de focus visible sur les boutons système -->
+    <style name="Theme.IPTVHubTV.AlertDialog" parent="Theme.MaterialComponents.Dialog.Alert">
+        <item name="android:defaultFocusHighlightEnabled">true</item>
+        <item name="colorPrimary">@color/accent_cyan</item>
+        <item name="colorAccent">@color/accent_cyan</item>
+    </style>
+
+    <!-- Style par défaut unifié pour tous les boutons sur Android TV -->
+    <style name="Widget.IPTVHub.Button" parent="Widget.MaterialComponents.Button">
+        <item name="backgroundTint">@color/color_tv_button_bg</item>
+        <item name="strokeColor">@color/color_tv_button_stroke</item>
+        <item name="strokeWidth">2dp</item>
+        <item name="android:textColor">@color/color_tv_button_text</item>
+        <item name="cornerRadius">8dp</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+
+    <!-- Thème Lecteur Vidéo Plein Écran -->
+    <style name="Theme.IPTVHubTV.Player" parent="Theme.IPTVHubTV">
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:defaultFocusHighlightEnabled">false</item>
+        <item name="android:keepScreenOn">true</item>
+    </style>
+</resources>

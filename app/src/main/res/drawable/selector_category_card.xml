@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 1. Catégorie sélectionnée/validée QUI A le focus D-pad -->
+    <item android:state_selected="true" android:state_focused="true">
+        <shape android:shape="rectangle">
+            <corners android:radius="8dp" />
+            <solid android:color="#4F46E5" />
+            <stroke android:width="2.5dp" android:color="#38BDF8" />
+        </shape>
+    </item>
+
+    <!-- 2. Catégorie sélectionnée/validée (sans focus) -->
+    <item android:state_selected="true">
+        <shape android:shape="rectangle">
+            <corners android:radius="8dp" />
+            <solid android:color="#4F46E5" />
+            <stroke android:width="1.5dp" android:color="#6366F1" />
+        </shape>
+    </item>
+
+    <!-- 3. Cible D-pad avant validation : fond transparent/neutre + simplement un contour lumineux -->
+    <item android:state_focused="true">
+        <shape android:shape="rectangle">
+            <corners android:radius="8dp" />
+            <solid android:color="#1E293B" />
+            <stroke android:width="2.5dp" android:color="#38BDF8" />
+        </shape>
+    </item>
+
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <corners android:radius="8dp" />
+            <solid android:color="#4F46E5" />
+            <stroke android:width="2dp" android:color="#38BDF8" />
+        </shape>
+    </item>
+
+    <!-- Inactif normal au repos -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="8dp" />
+            <solid android:color="@android:color/transparent" />
+            <stroke android:width="1.5dp" android:color="@android:color/transparent" />
+        </shape>
+    </item>
+</selector>

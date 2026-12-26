@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cardEpisode"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="5dp"
+    android:clickable="true"
+    android:focusable="true"
+    android:orientation="vertical"
+    android:padding="6dp"
+    android:background="@drawable/selector_episode_card">
+
+    <!-- 1. Vignette 16:9 de l'épisode avec badges superposés (sans rognage par le focus) -->
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="126dp"
+        app:cardBackgroundColor="#131B2E"
+        app:cardCornerRadius="8dp"
+        app:cardElevation="0dp">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <!-- Image de l'épisode (16:9 haute définition) -->
+            <ImageView
+                android:id="@+id/imgEpisodeThumb"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:src="@drawable/bg_hero_poster_placeholder"
+                android:contentDescription="@null" />
+
+            <!-- Badge statut : VU ✓ en haut à gauche -->
+            <TextView
+                android:id="@+id/badgeEpisodeStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|start"
+                android:layout_margin="6dp"
+                android:background="@drawable/bg_badge_watched"
+                android:paddingHorizontal="6dp"
+                android:paddingVertical="2dp"
+                android:textColor="#34D399"
+                android:textSize="9sp"
+                android:textStyle="bold"
+                android:visibility="gone"
+                tools:text="✓ VU"
+                tools:visibility="visible" />
+
+            <!-- Badge Numéro d'épisode en bas à droite -->
+            <TextView
+                android:id="@+id/txtEpNumber"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom|end"
+                android:layout_margin="6dp"
+                android:background="#B30F172A"
+                android:paddingHorizontal="6dp"
+                android:paddingVertical="2dp"
+                android:textColor="#F1F5F9"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                tools:text="1" />
+        </FrameLayout>
+    </androidx.cardview.widget.CardView>
+
+    <!-- 2. Barre fine de progression sous la vignette (Verte si VU, Bleue si en cours) -->
+    <ProgressBar
+        android:id="@+id/progressEpisode"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="3dp"
+        android:layout_marginTop="4dp"
+        android:max="100"
+        android:progressDrawable="@drawable/progress_poster_bar"
+        android:visibility="gone"
+        tools:progress="60"
+        tools:visibility="visible" />
+
+    <!-- 3. Titre de l'épisode : Strictement UNE seule ligne avec points de suspension -->
+    <TextView
+        android:id="@+id/txtEpTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="5dp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:singleLine="true"
+        android:textColor="#FFFFFF"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        tools:text="1. Chute libre (Pilot)" />
+
+    <!-- 4. Synopsis court : Strictement DEUX lignes pour uniformiser la hauteur de toutes les cartes -->
+    <TextView
+        android:id="@+id/txtEpPlot"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="3dp"
+        android:ellipsize="end"
+        android:lines="2"
+        android:maxLines="2"
+        android:textColor="#94A3B8"
+        android:textSize="10.5sp"
+        tools:text="Deux flics intergalactiques, la nouvelle recrue John Stewart et le légendaire Hal Jordan..." />
+
+    <!-- 5. Durée de l'épisode : Une ligne -->
+    <TextView
+        android:id="@+id/txtEpDuration"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="3dp"
+        android:maxLines="1"
+        android:singleLine="true"
+        android:textColor="#64748B"
+        android:textSize="10sp"
+        tools:text="58 min" />
+
+</LinearLayout>

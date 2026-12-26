@@ -1,0 +1,329 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_app"
+    android:padding="20dp">
+
+    <!-- En-tête -->
+    <LinearLayout
+        android:id="@+id/headerFilter"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/txtHeaderTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/filter_categories_title"
+                android:textColor="@color/text_primary"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/txtHeaderSubtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="@string/filter_categories_desc"
+                android:textColor="#94A3B8"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- Sélecteur de type de flux (Direct TV, Films, Séries) -->
+        <LinearLayout
+            android:id="@+id/typeSelectorContainer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnTypeLive"
+                android:layout_width="wrap_content"
+                android:layout_height="38dp"
+                android:background="@drawable/selector_tab_btn"
+                android:focusable="true"
+                android:minWidth="100dp"
+                android:nextFocusRight="@+id/btnTypeVod"
+                android:nextFocusDown="@+id/btnSelectAllCats"
+                android:paddingHorizontal="14dp"
+                android:text="@string/filter_type_live"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                app:backgroundTint="@null" />
+
+            <Button
+                android:id="@+id/btnTypeVod"
+                android:layout_width="wrap_content"
+                android:layout_height="38dp"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/selector_tab_btn"
+                android:focusable="true"
+                android:minWidth="100dp"
+                android:nextFocusLeft="@+id/btnTypeLive"
+                android:nextFocusRight="@+id/btnTypeSeries"
+                android:nextFocusDown="@+id/btnSelectAllCats"
+                android:paddingHorizontal="14dp"
+                android:text="@string/filter_type_vod"
+                android:textColor="#94A3B8"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                app:backgroundTint="@null" />
+
+            <Button
+                android:id="@+id/btnTypeSeries"
+                android:layout_width="wrap_content"
+                android:layout_height="38dp"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/selector_tab_btn"
+                android:focusable="true"
+                android:minWidth="100dp"
+                android:nextFocusLeft="@+id/btnTypeVod"
+                android:nextFocusDown="@+id/btnSelectAllCats"
+                android:paddingHorizontal="14dp"
+                android:text="@string/filter_type_series"
+                android:textColor="#94A3B8"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                app:backgroundTint="@null" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Conteneur horizontal des volets -->
+    <LinearLayout
+        android:id="@+id/contentContainer"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="14dp"
+        android:baselineAligned="false"
+        android:gravity="center_horizontal"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/headerFilter">
+
+        <!-- Volet Catégories -->
+        <LinearLayout
+            android:id="@+id/paneCategories"
+            android:layout_width="420dp"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <!-- Barre de contrôles du volet catégories -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/txtCategoriesCount"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textColor="#94A3B8"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    tools:text="18 actives sur 24" />
+
+                <Button
+                    android:id="@+id/btnSelectAllCats"
+                    android:layout_width="wrap_content"
+                    android:layout_height="32dp"
+                    android:background="@drawable/selector_playlist_action_btn"
+                    android:focusable="true"
+                    android:nextFocusUp="@+id/btnTypeLive"
+                    android:nextFocusRight="@+id/btnDeselectAllCats"
+                    android:nextFocusDown="@+id/editSearchCategory"
+                    android:paddingHorizontal="10dp"
+                    android:text="@string/btn_select_all"
+                    android:textColor="#38BDF8"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    app:backgroundTint="@null" />
+
+                <Button
+                    android:id="@+id/btnDeselectAllCats"
+                    android:layout_width="wrap_content"
+                    android:layout_height="32dp"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/selector_playlist_action_btn"
+                    android:focusable="true"
+                    android:nextFocusLeft="@+id/btnSelectAllCats"
+                    android:nextFocusUp="@+id/btnTypeLive"
+                    android:nextFocusRight="@+id/btnSelectAllChannels"
+                    android:nextFocusDown="@+id/editSearchCategory"
+                    android:paddingHorizontal="10dp"
+                    android:text="@string/btn_deselect_all"
+                    android:textColor="#94A3B8"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    app:backgroundTint="@null" />
+            </LinearLayout>
+
+            <!-- Recherche de catégorie -->
+            <com.iptvhub.tv.util.TvSearchEditText
+                android:id="@+id/editSearchCategory"
+                android:layout_width="match_parent"
+                android:layout_height="38dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="8dp"
+                android:background="@drawable/bg_search_input"
+                android:drawableStart="@drawable/ic_ref_search"
+                android:drawablePadding="8dp"
+                android:focusable="true"
+                android:nextFocusUp="@+id/btnSelectAllCats"
+                android:nextFocusRight="@+id/editSearchChannel"
+                android:nextFocusDown="@+id/recyclerCategories"
+                android:hint="@string/search_categories_hint"
+                android:imeOptions="actionSearch"
+                android:inputType="text"
+                android:paddingHorizontal="10dp"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#64748B"
+                android:textSize="12sp" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerCategories"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:clipToPadding="false"
+                android:descendantFocusability="afterDescendants"
+                android:paddingBottom="12dp"
+                tools:listitem="@layout/item_category_checkable" />
+        </LinearLayout>
+
+        <!-- Volet Chaînes (UNIQUEMENT pour le Direct TV) -->
+        <LinearLayout
+            android:id="@+id/paneChannels"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="16dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <!-- Barre de contrôles du volet chaînes -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/txtSelectedCategoryHeader"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:singleLine="true"
+                    android:textColor="#94A3B8"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    tools:text="FRANCE HD • 204 chaînes actives" />
+
+                <Button
+                    android:id="@+id/btnSelectAllChannels"
+                    android:layout_width="wrap_content"
+                    android:layout_height="32dp"
+                    android:background="@drawable/selector_playlist_action_btn"
+                    android:focusable="true"
+                    android:nextFocusLeft="@+id/btnDeselectAllCats"
+                    android:nextFocusRight="@+id/btnDeselectAllChannels"
+                    android:nextFocusUp="@+id/btnTypeLive"
+                    android:nextFocusDown="@+id/editSearchChannel"
+                    android:paddingHorizontal="10dp"
+                    android:text="@string/btn_select_all"
+                    android:textColor="#38BDF8"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    app:backgroundTint="@null" />
+
+                <Button
+                    android:id="@+id/btnDeselectAllChannels"
+                    android:layout_width="wrap_content"
+                    android:layout_height="32dp"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/selector_playlist_action_btn"
+                    android:focusable="true"
+                    android:nextFocusLeft="@+id/btnSelectAllChannels"
+                    android:nextFocusUp="@+id/btnTypeLive"
+                    android:nextFocusDown="@+id/editSearchChannel"
+                    android:paddingHorizontal="10dp"
+                    android:text="@string/btn_deselect_all"
+                    android:textColor="#94A3B8"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    app:backgroundTint="@null" />
+            </LinearLayout>
+
+            <!-- Recherche de chaîne -->
+            <com.iptvhub.tv.util.TvSearchEditText
+                android:id="@+id/editSearchChannel"
+                android:layout_width="match_parent"
+                android:layout_height="38dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="8dp"
+                android:background="@drawable/bg_search_input"
+                android:drawableStart="@drawable/ic_ref_search"
+                android:drawablePadding="8dp"
+                android:focusable="true"
+                android:nextFocusLeft="@+id/editSearchCategory"
+                android:nextFocusUp="@+id/btnSelectAllChannels"
+                android:nextFocusDown="@+id/recyclerChannels"
+                android:hint="@string/search_channel_hint"
+                android:imeOptions="actionSearch"
+                android:inputType="text"
+                android:paddingHorizontal="10dp"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#64748B"
+                android:textSize="12sp" />
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1">
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/recyclerChannels"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:clipToPadding="false"
+                    android:descendantFocusability="afterDescendants"
+                    android:paddingBottom="12dp"
+                    tools:listitem="@layout/item_filter_channel_checkable" />
+
+                <TextView
+                    android:id="@+id/txtEmptyChannels"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:text="@string/no_channels_found"
+                    android:textColor="#64748B"
+                    android:textSize="14sp"
+                    android:visibility="gone" />
+
+                <ProgressBar
+                    android:id="@+id/progressLoading"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:visibility="gone" />
+            </FrameLayout>
+        </LinearLayout>
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

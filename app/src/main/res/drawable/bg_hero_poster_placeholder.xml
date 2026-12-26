@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Fond sombre élégant de l'affiche du bandeau héros -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#131B2E" />
+        </shape>
+    </item>
+    <!-- Logo centré et bien proportionné sans rognage -->
+    <item
+        android:gravity="center"
+        android:width="64dp"
+        android:height="64dp"
+        android:drawable="@drawable/logo" />
+</layer-list>

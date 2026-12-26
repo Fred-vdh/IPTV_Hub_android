@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/channelCheckableRoot"
+    android:layout_width="match_parent"
+    android:layout_height="54dp"
+    android:layout_marginHorizontal="6dp"
+    android:layout_marginVertical="3dp"
+    android:background="@drawable/selector_channel_card"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingHorizontal="14dp">
+
+    <!-- Case à cocher visuelle -->
+    <FrameLayout
+        android:id="@+id/boxCheckChannel"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:background="#222B3D">
+
+        <ImageView
+            android:id="@+id/imgChannelCheck"
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:layout_gravity="center"
+            android:src="@drawable/ic_ref_check"
+            tools:ignore="ContentDescription" />
+    </FrameLayout>
+
+    <!-- Logo / Miniature -->
+    <ImageView
+        android:id="@+id/imgChannelLogo"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_marginStart="14dp"
+        android:scaleType="fitCenter"
+        tools:ignore="ContentDescription" />
+
+    <!-- Nom de la chaîne -->
+    <TextView
+        android:id="@+id/txtChannelName"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_weight="1"
+        android:ellipsize="end"
+        android:singleLine="true"
+        android:textColor="#F1F5F9"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        tools:text="|FR| TF1 HD" />
+
+    <!-- Badge MASQUÉE si désactivée -->
+    <TextView
+        android:id="@+id/badgeChannelHidden"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:background="@drawable/bg_badge_disabled"
+        android:paddingHorizontal="8dp"
+        android:paddingVertical="2dp"
+        android:text="@string/badge_hidden"
+        android:textColor="#F87171"
+        android:textSize="10sp"
+        android:textStyle="bold"
+        android:visibility="gone" />
+
+</LinearLayout>

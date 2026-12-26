@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_app">
+
+    <!-- Zone de Contenu Dynamique Plein Écran (Largeur stable et fixe, décalée de 56dp pour laisser visible la barre repliée) -->
+    <FrameLayout
+        android:id="@+id/mainContentContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginStart="56dp">
+
+        <!-- Section 1 : Tableau de bord -->
+        <include
+            android:id="@+id/viewDashboard"
+            layout="@layout/view_dashboard"
+            android:visibility="visible" />
+
+        <!-- Section 2 : TV en direct (Live) -->
+        <include
+            android:id="@+id/viewLive"
+            layout="@layout/view_live"
+            android:visibility="gone" />
+
+        <!-- Section 3 : Films (VOD) -->
+        <include
+            android:id="@+id/viewVod"
+            layout="@layout/view_vod"
+            android:visibility="gone" />
+
+        <!-- Section 4 : Séries -->
+        <include
+            android:id="@+id/viewSeries"
+            layout="@layout/view_series"
+            android:visibility="gone" />
+
+        <!-- Section 5 : Favoris globaux -->
+        <include
+            android:id="@+id/viewFavorites"
+            layout="@layout/view_favorites"
+            android:visibility="gone" />
+
+        <!-- Section 6 : Historique -->
+        <include
+            android:id="@+id/viewHistory"
+            layout="@layout/view_history"
+            android:visibility="gone" />
+
+        <!-- Section 7 : Recherche Globale -->
+        <include
+            android:id="@+id/viewSearch"
+            layout="@layout/view_search"
+            android:visibility="gone" />
+
+        <!-- Section 8 : Guide TV (EPG) -->
+        <include
+            android:id="@+id/viewEpg"
+            layout="@layout/view_epg"
+            android:visibility="gone" />
+
+        <!-- Section 9 : TV Replay (Rattrapage) -->
+        <include
+            android:id="@+id/viewReplay"
+            layout="@layout/view_replay"
+            android:visibility="gone" />
+
+        <!-- Section 10 : Téléchargements -->
+        <include
+            android:id="@+id/viewDownloads"
+            layout="@layout/view_downloads"
+            android:visibility="gone" />
+
+    </FrameLayout>
+
+    <!-- Barre latérale de navigation (Sidebar en superposition au premier plan) -->
+    <include
+        android:id="@+id/sidebarView"
+        layout="@layout/layout_sidebar"
+        android:layout_width="56dp"
+        android:layout_height="match_parent"
+        android:layout_gravity="start" />
+
+</FrameLayout>
